@@ -22,10 +22,10 @@
 
 
 		<!-- Display name -->
-		<ApplicationTitle>DotnetMauiApps</ApplicationTitle>
+		<ApplicationTitle>.NET MAUI Apps by Junian</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.dotnetmauiapps</ApplicationId>
+		<ApplicationId>com.juniandev.apps.dotnetmauiapps</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
