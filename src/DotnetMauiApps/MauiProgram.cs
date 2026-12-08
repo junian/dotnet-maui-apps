@@ -4,6 +4,7 @@ using JunianDev.DotnetMauiApps.AudioPlayer.ViewModels;
 using JunianDev.DotnetMauiApps.Todo.Services;
 using JunianDev.DotnetMauiApps.Todo.ViewModels;
 using JunianDev.DotnetMauiApps.ViewModels;
+using ZXing.Net.Maui.Controls;
 
 namespace JunianDev.DotnetMauiApps;
 
@@ -14,6 +15,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			.UseBarcodeReader()
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -33,6 +35,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<AudioPlayer.Views.AudioPlayerPage>();
 		builder.Services.AddTransient<BackgroundVideo.Views.BackgroundVideoPage>();
 		builder.Services.AddTransient<CustomFont.Views.CustomFontPage>();
+		builder.Services.AddTransient<QrScanner.Views.QrScannerPage>();
+		builder.Services.AddTransient<QrScanner.ViewModels.QrScannerViewModel>();
 		builder.Services.AddSingleton<ITaskRepository, SqliteTaskRepository>();
 		builder.Services.AddTransient<TaskListViewModel>();
 		builder.Services.AddTransient<TaskEditorViewModel>();

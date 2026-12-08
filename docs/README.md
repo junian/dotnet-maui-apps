@@ -7,6 +7,7 @@ The home screen launches these isolated MVVM mini-apps:
 - `src/DotnetMauiApps/AudioPlayer` — local audio playback of the original Galway asset.
 - `src/DotnetMauiApps/BackgroundVideo` — looping Android-native background video.
 - `src/DotnetMauiApps/CustomFont` — bundled Pangolin and Oswald font demonstration.
+- `src/DotnetMauiApps/QrScanner` — camera-based QR scanning with copy and contextual actions.
 
 Build the current Android target with:
 
