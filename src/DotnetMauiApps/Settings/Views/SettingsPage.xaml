@@ -7,13 +7,13 @@
                 <Label Text="Appearance" FontFamily="JakartaBold" FontSize="18" />
                 <Label Text="System follows your device's theme." TextColor="{AppThemeBinding Light=#64718F, Dark=#AAB6CD}" FontSize="13" />
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
-                    <Button Text="System" ImageSource="{AppThemeBinding Light=appearance_system.png, Dark=appearance_system_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4" Command="{Binding SelectThemeCommand}" CommandParameter="System">
+                    <Button Text="System" ImageSource="{AppThemeBinding Light=appearance_system.png, Dark=appearance_system_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4,12,4,4" Command="{Binding SelectThemeCommand}" CommandParameter="System">
                         <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="System"><Setter Property="BorderColor" Value="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" /></DataTrigger></Button.Triggers>
                     </Button>
-                    <Button Grid.Column="1" Text="Light" ImageSource="{AppThemeBinding Light=appearance_sun.png, Dark=appearance_sun_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4" Command="{Binding SelectThemeCommand}" CommandParameter="Light">
+                    <Button Grid.Column="1" Text="Light" ImageSource="{AppThemeBinding Light=appearance_sun.png, Dark=appearance_sun_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4,12,4,4" Command="{Binding SelectThemeCommand}" CommandParameter="Light">
                         <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="Light"><Setter Property="BorderColor" Value="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" /></DataTrigger></Button.Triggers>
                     </Button>
-                    <Button Grid.Column="2" Text="Dark" ImageSource="{AppThemeBinding Light=appearance_moon.png, Dark=appearance_moon_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4" Command="{Binding SelectThemeCommand}" CommandParameter="Dark">
+                    <Button Grid.Column="2" Text="Dark" ImageSource="{AppThemeBinding Light=appearance_moon.png, Dark=appearance_moon_dark.png}" Style="{StaticResource AppearanceButton}" Padding="4,12,4,4" Command="{Binding SelectThemeCommand}" CommandParameter="Dark">
                         <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding SelectedTheme}" Value="Dark"><Setter Property="BorderColor" Value="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" /></DataTrigger></Button.Triggers>
                     </Button>
                 </Grid>
