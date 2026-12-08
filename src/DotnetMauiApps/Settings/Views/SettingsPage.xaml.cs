@@ -2,5 +2,5 @@ namespace JunianDev.DotnetMauiApps.Settings.Views;
 
 public partial class SettingsPage : ContentPage
 {
-    public SettingsPage() { InitializeComponent(); BindingContext = new ViewModels.SettingsViewModel(); }
+    public SettingsPage(ViewModels.SettingsViewModel viewModel) { InitializeComponent(); BindingContext = viewModel; }
 }

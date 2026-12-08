@@ -12,7 +12,12 @@ public sealed class SettingsViewModel : ObservableObject
     public AsyncCommand OpenAboutCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=about"));
     public AsyncCommand OpenPrivacyCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=privacy"));
     public AsyncCommand OpenTermsCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=terms"));
-    public SettingsViewModel() => SelectThemeCommand = new Command<string>(theme => SelectedTheme = theme);
+    public RandomDemoViewModel RandomDemo { get; }
+    public SettingsViewModel(RandomDemoViewModel randomDemo)
+    {
+        RandomDemo = randomDemo;
+        SelectThemeCommand = new Command<string>(theme => SelectedTheme = theme);
+    }
     public string SelectedTheme
     {
         get => _selectedTheme;

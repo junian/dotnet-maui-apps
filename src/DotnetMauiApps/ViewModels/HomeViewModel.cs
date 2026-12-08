@@ -15,8 +15,10 @@ public sealed class HomeViewModel
         ("demo_qr.png", "QR Scanner", "Scan QR codes, explore their contents, and copy or open them.", nameof(QrScanner.Views.QrScannerPage))
     ];
     public ObservableCollection<DemoItem> Demos { get; }
-    public HomeViewModel(AudioPlayerViewModel audioPlayer)
+    public RandomDemoViewModel RandomDemo { get; }
+    public HomeViewModel(AudioPlayerViewModel audioPlayer, RandomDemoViewModel randomDemo)
     {
+        RandomDemo = randomDemo;
         Demos = new ObservableCollection<DemoItem>(DemoCatalog.Select(demo => new DemoItem(demo.Icon, demo.Name, demo.Description, demo.Route,
             demo.Route == nameof(AudioPlayer.Views.AudioPlayerPage) ? audioPlayer : null)));
     }

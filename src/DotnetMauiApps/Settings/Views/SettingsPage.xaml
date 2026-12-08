@@ -20,5 +20,5 @@
             </VerticalStackLayout>
         </Border>
         <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}" Stroke="{AppThemeBinding Light=#E5EBF5, Dark=#363636}" StrokeShape="RoundRectangle 24" Padding="22"><VerticalStackLayout Spacing="12"><Label Text="About this showcase" FontFamily="JakartaBold" FontSize="18" /><Label Text="Learn about the app, your privacy, and how to use it." TextColor="{AppThemeBinding Light=#64718F, Dark=#AAB6CD}" FontSize="13" /><Button Text="About" Command="{Binding OpenAboutCommand}" Style="{StaticResource SoftButton}" /><Button Text="Privacy policy" Command="{Binding OpenPrivacyCommand}" Style="{StaticResource SoftButton}" /><Button Text="Terms of service" Command="{Binding OpenTermsCommand}" Style="{StaticResource SoftButton}" /><Button Text="View on GitHub  ↗" Command="{Binding OpenGitHubCommand}" Style="{StaticResource SoftButton}" /></VerticalStackLayout></Border>
-    </VerticalStackLayout></ScrollView><controls:BottomNavigation Grid.Row="1" IsSettings="True" /></Grid>
+    </VerticalStackLayout></ScrollView><controls:BottomNavigation Grid.Row="1" IsSettings="True" RandomState="{Binding RandomDemo}" /><controls:RandomOpeningOverlay Grid.RowSpan="2" BindingContext="{Binding RandomDemo}" /></Grid>
 </ContentPage>

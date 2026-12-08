@@ -1,0 +1,11 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="JunianDev.DotnetMauiApps.Controls.RandomOpeningOverlay" IsVisible="{Binding IsOpening, FallbackValue=False}">
+    <Grid BackgroundColor="#99000000" Padding="32">
+        <Border x:Name="PopupCard" HorizontalOptions="Center" VerticalOptions="Center" MaximumWidthRequest="340" MinimumWidthRequest="240" Padding="28" BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}" Stroke="{AppThemeBinding Light=#E5EBF5, Dark=#363636}" StrokeShape="RoundRectangle 24">
+            <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                <ActivityIndicator IsRunning="{Binding IsOpening}" Color="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
+                <Label Text="{Binding Message}" FontFamily="JakartaBold" FontSize="17" HorizontalTextAlignment="Center" />
+                <Label Text="A little surprise is on its way" FontSize="12" TextColor="{AppThemeBinding Light=#64718F, Dark=#AAB6CD}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentView>

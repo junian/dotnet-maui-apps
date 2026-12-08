@@ -28,6 +28,9 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddSingleton<HomeViewModel>();
+		builder.Services.AddSingleton<RandomDemoViewModel>();
+		builder.Services.AddTransient<Settings.ViewModels.SettingsViewModel>();
+		builder.Services.AddTransient<Settings.Views.SettingsPage>();
 		builder.Services.AddSingleton<AppShell>();
 		builder.Services.AddSingleton<MainPage>();
 		builder.Services.AddTransient<Todo.Views.TaskListPage>();
