@@ -10,7 +10,8 @@ public partial class FloatingClockPage : ContentPage
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
         ClockPreview.SizeChanged += (_, _) => { if (ClockPreview.Width > 0) ClockPreview.HeightRequest = ClockPreview.Width * 9 / 16; };
+        ClockPreview.Loaded += (_, _) => _viewModel.AttachPreview(ClockPreview);
     }
-    protected override void OnAppearing() { base.OnAppearing(); _viewModel.Start(); }
+    protected override void OnAppearing() { base.OnAppearing(); _viewModel.Start(); if (ClockPreview.Handler is not null) _viewModel.AttachPreview(ClockPreview); }
     protected override void OnDisappearing() { _viewModel.Stop(); base.OnDisappearing(); }
 }

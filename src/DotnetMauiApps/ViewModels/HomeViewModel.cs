@@ -11,7 +11,7 @@ public sealed class HomeViewModel
         ("demo_clock.png", "Floating Clock", "Keep the date and time in a picture-in-picture window.", nameof(FloatingClock.Views.FloatingClockPage)),
         ("demo_todo.png", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
         ("demo_audio.png", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage)),
-        ("demo_video.png", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
+        ("demo_video.png", "Background Video", "Native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
         ("demo_font.png", "Custom Font", "Bundled Pangolin and Oswald font showcase.", nameof(CustomFont.Views.CustomFontPage)),
         ("demo_qr.png", "QR Scanner", "Scan QR codes, explore their contents, and copy or open them.", nameof(QrScanner.Views.QrScannerPage))
     ];

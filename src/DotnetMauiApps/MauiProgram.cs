@@ -16,6 +16,7 @@ public static class MauiProgram
 		builder
 			.UseMauiApp<App>()
 			.UseBarcodeReader()
+			.AddPlatformImplementations()
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -42,30 +43,10 @@ public static class MauiProgram
 		builder.Services.AddTransient<QrScanner.ViewModels.QrScannerViewModel>();
 		builder.Services.AddTransient<FloatingClock.Views.FloatingClockPage>();
 		builder.Services.AddTransient<FloatingClock.ViewModels.FloatingClockViewModel>();
-		builder.Services.AddSingleton<FloatingClock.Services.IFloatingClockService, FloatingClock.Services.AndroidFloatingClockService>();
 		builder.Services.AddSingleton<ITaskRepository, SqliteTaskRepository>();
 		builder.Services.AddTransient<TaskListViewModel>();
 		builder.Services.AddTransient<TaskEditorViewModel>();
 		builder.Services.AddSingleton<AudioPlayerViewModel>();
-		builder.Services.AddSingleton<IAudioPlayerService, AndroidAudioPlayerService>();
-
-#if ANDROID
-		builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<BackgroundVideo.Controls.LoopingVideoView, BackgroundVideo.Platforms.Android.LoopingVideoViewHandler>());
-		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("RemoveNativeUnderline", (handler, _) =>
-			handler.PlatformView.BackgroundTintList = global::Android.Content.Res.ColorStateList.ValueOf(global::Android.Graphics.Color.Transparent));
-		Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping("RemoveNativeUnderline", (handler, _) =>
-			handler.PlatformView.BackgroundTintList = global::Android.Content.Res.ColorStateList.ValueOf(global::Android.Graphics.Color.Transparent));
-		Microsoft.Maui.Handlers.DatePickerHandler.Mapper.AppendToMapping("RemoveNativeUnderline", (handler, _) =>
-			handler.PlatformView.BackgroundTintList = global::Android.Content.Res.ColorStateList.ValueOf(global::Android.Graphics.Color.Transparent));
-		Microsoft.Maui.Handlers.SearchBarHandler.Mapper.AppendToMapping("RemoveNativeUnderline", (handler, _) =>
-		{
-			var resources = handler.PlatformView.Context?.Resources;
-			var plateId = resources?.GetIdentifier("search_plate", "id", handler.PlatformView.Context?.PackageName) ?? 0;
-			var plate = plateId == 0 ? null : handler.PlatformView.FindViewById(plateId);
-			if (plate is not null)
-				plate.BackgroundTintList = global::Android.Content.Res.ColorStateList.ValueOf(global::Android.Graphics.Color.Transparent);
-		});
-#endif
 
 #if DEBUG
 		builder.Logging.AddDebug();
