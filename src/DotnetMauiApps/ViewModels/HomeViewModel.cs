@@ -8,6 +8,7 @@ public sealed class HomeViewModel
 {
     public ObservableCollection<DemoItem> Demos { get; }
     public AsyncCommand OpenSettingsCommand { get; } = new(() => Shell.Current.GoToAsync(nameof(Settings.Views.SettingsPage)));
+    public AsyncCommand OpenGitHubCommand { get; } = new(() => Browser.Default.OpenAsync("https://github.com/junian/dotnet-maui-apps", BrowserLaunchMode.SystemPreferred));
     public HomeViewModel(AudioPlayerViewModel audioPlayer)
     {
     Demos =
