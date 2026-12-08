@@ -2,6 +2,8 @@ namespace JunianDev.DotnetMauiApps.ViewModels;
 
 public sealed class RandomDemoViewModel : ObservableObject
 {
+    public const uint RollDurationMs = 1200;
+    private const int FaceIntervalMs = 100;
     private bool _isRolling, _isOpening;
     private string _message = string.Empty, _diceFaceSource = "dice.png";
     public bool IsRolling { get => _isRolling; private set { if (SetProperty(ref _isRolling, value)) OnPropertyChanged(nameof(IsRevealing)); } }
@@ -24,13 +26,13 @@ public sealed class RandomDemoViewModel : ObservableObject
             IsRolling = true;
             IsOpening = true;
             var previousFace = 0;
-            for (var i = 0; i < 7; i++)
+            for (var i = 0; i < RollDurationMs / FaceIntervalMs; i++)
             {
                 var face = Random.Shared.Next(1, 7);
                 if (face == previousFace) face = face % 6 + 1;
                 DiceFaceSource = $"dice_face_{face}.png";
                 previousFace = face;
-                await Task.Delay(100);
+                await Task.Delay(FaceIntervalMs);
                 if (Shell.Current.CurrentPage != origin) return;
             }
             Message = $"Opening {demo.Name} ...";

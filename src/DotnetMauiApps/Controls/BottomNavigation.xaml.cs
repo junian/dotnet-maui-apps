@@ -41,7 +41,7 @@ public partial class BottomNavigation : ContentView
         if (RandomState?.IsRolling == true && IsVisible && Handler is not null)
         {
             DiceButton.Rotation = 0;
-            await DiceButton.RotateToAsync(360, 650, Easing.CubicInOut);
+            await DiceButton.RotateToAsync(360, RandomDemoViewModel.RollDurationMs - 50, Easing.CubicInOut);
             DiceButton.Rotation = 0;
         }
     }
