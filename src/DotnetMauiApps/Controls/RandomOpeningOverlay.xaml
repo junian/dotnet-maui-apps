@@ -2,7 +2,8 @@
     <Grid BackgroundColor="#99000000" Padding="32">
         <Border x:Name="PopupCard" HorizontalOptions="Center" VerticalOptions="Center" MaximumWidthRequest="340" MinimumWidthRequest="240" Padding="28" BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}" Stroke="{AppThemeBinding Light=#E5EBF5, Dark=#363636}" StrokeShape="RoundRectangle 24">
             <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
-                <ActivityIndicator IsRunning="{Binding IsOpening}" Color="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
+                <Border IsVisible="{Binding IsRolling}" BackgroundColor="#4165E8" StrokeThickness="0" StrokeShape="RoundRectangle 18" HeightRequest="64" WidthRequest="64" HorizontalOptions="Center"><Grid><Image x:Name="RollingDice" Source="{Binding DiceFaceSource}" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" VerticalOptions="Center" /></Grid></Border>
+                <ActivityIndicator IsVisible="{Binding IsRevealing}" IsRunning="{Binding IsRevealing}" Color="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
                 <Label Text="{Binding Message}" FontFamily="JakartaBold" FontSize="17" HorizontalTextAlignment="Center" />
                 <Label Text="A little surprise is on its way" FontSize="12" TextColor="{AppThemeBinding Light=#64718F, Dark=#AAB6CD}" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
