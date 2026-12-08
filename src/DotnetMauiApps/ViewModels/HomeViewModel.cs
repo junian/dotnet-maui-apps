@@ -1,28 +1,37 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using JunianDev.DotnetMauiApps.AudioPlayer.ViewModels;
 
 namespace JunianDev.DotnetMauiApps.ViewModels;
 
 public sealed class HomeViewModel
 {
-    public ObservableCollection<DemoItem> Demos { get; } =
+    public ObservableCollection<DemoItem> Demos { get; }
+    public HomeViewModel(AudioPlayerViewModel audioPlayer)
+    {
+    Demos =
     [
-        new("✓", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
-        new("♫", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage)),
-        new("▶", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
-        new("Aa", "Custom Font", "Bundled Pangolin and Oswald font showcase.", nameof(CustomFont.Views.CustomFontPage))
+        new("demo_todo.png", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
+        new("demo_audio.png", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage), audioPlayer),
+        new("demo_video.png", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
+        new("demo_font.png", "Custom Font", "Bundled Pangolin and Oswald font showcase.", nameof(CustomFont.Views.CustomFontPage))
     ];
+    }
 }
 
-public sealed class DemoItem
+public sealed class DemoItem : ObservableObject
 {
+    private readonly AudioPlayerViewModel? _audioPlayer;
     public string Icon { get; }
     public string Name { get; }
     public string Description { get; }
     public ICommand OpenCommand { get; }
-    public DemoItem(string icon, string name, string description, string route)
+    public bool IsPlaying => _audioPlayer?.IsPlaying == true;
+    public DemoItem(string icon, string name, string description, string route, AudioPlayerViewModel? audioPlayer = null)
     {
         Icon = icon; Name = name; Description = description;
+        _audioPlayer = audioPlayer;
+        if (_audioPlayer is not null) _audioPlayer.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(AudioPlayerViewModel.IsPlaying)) OnPropertyChanged(nameof(IsPlaying)); };
         OpenCommand = new AsyncCommand(() => Shell.Current.GoToAsync(route));
     }
 }
