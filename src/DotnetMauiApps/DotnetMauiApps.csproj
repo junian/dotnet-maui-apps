@@ -53,13 +53,13 @@
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
-		<MauiFont Include="..\..\xamarin-apps\src\custom-font\Resources\Fonts\Pangolin\Pangolin-Regular.ttf" Alias="Pangolin" />
-		<MauiFont Include="..\..\xamarin-apps\src\custom-font\Resources\Fonts\Oswald\Oswald-Regular.ttf" Alias="Oswald" />
+		<MauiFont Include="CustomFont\Assets\Pangolin-Regular.ttf" />
+		<MauiFont Include="CustomFont\Assets\Oswald-Regular.ttf" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-		<MauiAsset Include="..\..\xamarin-apps\src\audio-player\Resources\Galway.mp3" LogicalName="Galway.mp3" />
-		<MauiAsset Include="..\..\xamarin-apps\src\background-video\Resources\Videos\Orchestra.mp4" LogicalName="Orchestra.mp4" />
+		<MauiAsset Include="AudioPlayer\Assets\Galway.mp3" LogicalName="Galway.mp3" />
+		<MauiAsset Include="BackgroundVideo\Assets\Orchestra.mp4" LogicalName="Orchestra.mp4" />
 	</ItemGroup>
 
 	<ItemGroup>

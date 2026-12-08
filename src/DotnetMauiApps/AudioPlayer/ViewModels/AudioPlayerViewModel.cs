@@ -7,12 +7,29 @@ public sealed class AudioPlayerViewModel : ObservableObject
 {
     private readonly IAudioPlayerService _player;
     private bool _isPlaying;
+    private bool _isBusy;
     public string CommandText => _isPlaying ? "Pause" : "Play";
     public AsyncCommand PlayPauseCommand { get; }
     public AudioPlayerViewModel(IAudioPlayerService player)
     {
-        _player = player; _player.PlaybackCompleted += (_, _) => { _isPlaying = false; OnPropertyChanged(nameof(CommandText)); };
-        PlayPauseCommand = new AsyncCommand(ToggleAsync);
+        _player = player; _player.PlaybackCompleted += (_, _) => MainThread.BeginInvokeOnMainThread(() => { _isPlaying = false; OnPropertyChanged(nameof(CommandText)); });
+        PlayPauseCommand = new AsyncCommand(ToggleAsync, () => !_isBusy);
     }
-    private async Task ToggleAsync() { if (_isPlaying) _player.Pause(); else await _player.PlayAsync(); _isPlaying = !_isPlaying; OnPropertyChanged(nameof(CommandText)); }
+    private async Task ToggleAsync()
+    {
+        _isBusy = true;
+        PlayPauseCommand.RaiseCanExecuteChanged();
+        try
+        {
+            if (_isPlaying) _player.Pause(); else await _player.PlayAsync();
+            _isPlaying = !_isPlaying;
+            OnPropertyChanged(nameof(CommandText));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+            await Shell.Current.DisplayAlertAsync("Audio unavailable", "The audio could not be played. Please try again.", "OK");
+        }
+        finally { _isBusy = false; PlayPauseCommand.RaiseCanExecuteChanged(); }
+    }
 }

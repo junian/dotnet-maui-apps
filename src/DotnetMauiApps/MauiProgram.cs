@@ -33,7 +33,7 @@ public static class MauiProgram
 		builder.Services.AddSingleton<ITaskRepository, SqliteTaskRepository>();
 		builder.Services.AddTransient<TaskListViewModel>();
 		builder.Services.AddTransient<TaskEditorViewModel>();
-		builder.Services.AddTransient<AudioPlayerViewModel>();
+		builder.Services.AddSingleton<AudioPlayerViewModel>();
 		builder.Services.AddSingleton<IAudioPlayerService, AndroidAudioPlayerService>();
 
 #if ANDROID

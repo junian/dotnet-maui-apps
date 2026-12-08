@@ -14,12 +14,24 @@ public sealed class AndroidAudioPlayerService : IAudioPlayerService
             if (!File.Exists(destination))
                 await using (var source = await FileSystem.OpenAppPackageFileAsync("Galway.mp3"))
                 await using (var destinationStream = File.Create(destination)) await source.CopyToAsync(destinationStream);
-            _player = new MediaPlayer();
-            _player.SetDataSource(destination);
-            _player.Prepared += (_, _) => _player.Start();
-            _player.Completion += (_, _) => PlaybackCompleted?.Invoke(this, EventArgs.Empty);
-            _player.PrepareAsync();
-            return;
+            var player = new MediaPlayer();
+            try
+            {
+                player.SetAudioAttributes(new AudioAttributes.Builder()!
+                    .SetUsage(AudioUsageKind.Media)!
+                    .SetContentType(AudioContentType.Music)!
+                    .Build()!);
+                player.SetDataSource(destination);
+                player.Completion += (_, _) => PlaybackCompleted?.Invoke(this, EventArgs.Empty);
+                player.Prepare();
+                _player = player;
+            }
+            catch
+            {
+                player.Release();
+                player.Dispose();
+                throw;
+            }
         }
         _player.Start();
     }
