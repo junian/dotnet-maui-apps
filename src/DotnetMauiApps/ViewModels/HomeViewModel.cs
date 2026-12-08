@@ -7,6 +7,7 @@ namespace JunianDev.DotnetMauiApps.ViewModels;
 public sealed class HomeViewModel
 {
     public ObservableCollection<DemoItem> Demos { get; }
+    public AsyncCommand OpenSettingsCommand { get; } = new(() => Shell.Current.GoToAsync(nameof(Settings.Views.SettingsPage)));
     public HomeViewModel(AudioPlayerViewModel audioPlayer)
     {
     Demos =

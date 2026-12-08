@@ -1,7 +1,7 @@
 <Shell
     x:Class="JunianDev.DotnetMauiApps.AppShell"
     xmlns:local="clr-namespace:JunianDev.DotnetMauiApps"
-    Title=".NET MAUI Showcase" Shell.BackgroundColor="#F2F5FB" Shell.ForegroundColor="#17213D" Shell.TitleColor="#17213D" Shell.FlyoutBehavior="Disabled">
+    Title=".NET MAUI Showcase" Shell.BackgroundColor="{AppThemeBinding Light=#F2F5FB, Dark=#101522}" Shell.ForegroundColor="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" Shell.TitleColor="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" Shell.FlyoutBehavior="Disabled">
 
     <ShellContent x:Name="HomeContent"
         Title="Home"

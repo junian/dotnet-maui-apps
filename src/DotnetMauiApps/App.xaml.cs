@@ -8,6 +8,7 @@ public partial class App : Application
 	public App(IServiceProvider services)
 	{
 		InitializeComponent();
+		UserAppTheme = Settings.ViewModels.SettingsViewModel.ReadTheme();
 		_services = services;
 	}
 

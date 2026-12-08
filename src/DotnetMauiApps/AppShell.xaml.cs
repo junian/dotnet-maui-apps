@@ -11,5 +11,6 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(AudioPlayer.Views.AudioPlayerPage), typeof(AudioPlayer.Views.AudioPlayerPage));
 		Routing.RegisterRoute(nameof(BackgroundVideo.Views.BackgroundVideoPage), typeof(BackgroundVideo.Views.BackgroundVideoPage));
 		Routing.RegisterRoute(nameof(CustomFont.Views.CustomFontPage), typeof(CustomFont.Views.CustomFontPage));
+		Routing.RegisterRoute(nameof(Settings.Views.SettingsPage), typeof(Settings.Views.SettingsPage));
 	}
 }

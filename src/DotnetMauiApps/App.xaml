@@ -7,13 +7,13 @@
             <Color x:Key="Blue">#4165E8</Color>
             <Color x:Key="Canvas">#F2F5FB</Color>
             <Color x:Key="Line">#E5EBF5</Color>
-            <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="{StaticResource Canvas}" /></Style>
-            <Style TargetType="Label"><Setter Property="TextColor" Value="{StaticResource Ink}" /><Setter Property="FontFamily" Value="Jakarta" /></Style>
+            <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#F2F5FB, Dark=#101522}" /></Style>
+            <Style TargetType="Label"><Setter Property="TextColor" Value="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" /><Setter Property="FontFamily" Value="Jakarta" /></Style>
             <Style TargetType="Button"><Setter Property="FontFamily" Value="JakartaSemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="BackgroundColor" Value="{StaticResource Blue}" /><Setter Property="TextColor" Value="White" /><Setter Property="CornerRadius" Value="16" /><Setter Property="MinimumHeightRequest" Value="52" /><Setter Property="Padding" Value="20,10" /></Style>
-            <Style x:Key="SoftButton" TargetType="Button"><Setter Property="FontFamily" Value="JakartaSemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="CornerRadius" Value="16" /><Setter Property="MinimumHeightRequest" Value="52" /><Setter Property="Padding" Value="20,10" /><Setter Property="BackgroundColor" Value="#E9EFFF" /><Setter Property="TextColor" Value="{StaticResource Blue}" /></Style>
-            <Style TargetType="Entry"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /><Setter Property="PlaceholderColor" Value="#98A5BC" /></Style>
-            <Style TargetType="Editor"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /></Style>
-            <Style TargetType="DatePicker"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /></Style>
+            <Style x:Key="SoftButton" TargetType="Button"><Setter Property="FontFamily" Value="JakartaSemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="CornerRadius" Value="16" /><Setter Property="MinimumHeightRequest" Value="52" /><Setter Property="Padding" Value="20,10" /><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E9EFFF, Dark=#263454}" /><Setter Property="TextColor" Value="{AppThemeBinding Light=#4165E8, Dark=#B4C5FF}" /></Style>
+            <Style TargetType="Entry"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" /><Setter Property="PlaceholderColor" Value="{AppThemeBinding Light=#75839D, Dark=#A4AFC4}" /></Style>
+            <Style TargetType="Editor"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" /><Setter Property="PlaceholderColor" Value="{AppThemeBinding Light=#75839D, Dark=#A4AFC4}" /></Style>
+            <Style TargetType="DatePicker"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{AppThemeBinding Light=#17213D, Dark=#EDF1FA}" /></Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
