@@ -1,0 +1,16 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DotnetMauiApps.Todo.Views.TaskListPage" Title="Todo">
+    <ContentPage.ToolbarItems><ToolbarItem Text="Add" Command="{Binding AddCommand}" /></ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <SearchBar Placeholder="Search tasks" Text="{Binding SearchText}" />
+        <RefreshView Grid.Row="1" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Tasks}" SelectionMode="None" EmptyView="No tasks yet. Tap Add to create one.">
+                <CollectionView.ItemTemplate><DataTemplate>
+                    <Grid Padding="4,12" ColumnDefinitions="Auto,*">
+                        <CheckBox IsChecked="{Binding IsCompleted}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCompleteCommand}" CommandParameter="{Binding .}" />
+                        <VerticalStackLayout Grid.Column="1" Margin="10,0"><VerticalStackLayout.GestureRecognizers><TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenCommand}" CommandParameter="{Binding .}" /></VerticalStackLayout.GestureRecognizers><Label Text="{Binding Title}" FontAttributes="Bold" /><Label Text="{Binding Description}" FontSize="13" /><Label Text="{Binding DueDate, StringFormat='Due: {0:dd MMM yyyy}'}" FontSize="12" /></VerticalStackLayout>
+                    </Grid>
+                </DataTemplate></CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

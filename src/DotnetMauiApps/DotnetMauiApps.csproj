@@ -1,9 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<!-- Android is the current publishing target. Add the other MAUI targets when their platform handlers are ready. -->
 		<TargetFrameworks>net11.0-android</TargetFrameworks>
-		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
@@ -54,14 +53,19 @@
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="..\..\xamarin-apps\src\custom-font\Resources\Fonts\Pangolin\Pangolin-Regular.ttf" Alias="Pangolin" />
+		<MauiFont Include="..\..\xamarin-apps\src\custom-font\Resources\Fonts\Oswald\Oswald-Regular.ttf" Alias="Oswald" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+		<MauiAsset Include="..\..\xamarin-apps\src\audio-player\Resources\Galway.mp3" LogicalName="Galway.mp3" />
+		<MauiAsset Include="..\..\xamarin-apps\src\background-video\Resources\Videos\Orchestra.mp4" LogicalName="Orchestra.mp4" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 	</ItemGroup>
 
 </Project>

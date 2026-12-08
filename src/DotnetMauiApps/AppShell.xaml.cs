@@ -2,8 +2,14 @@ namespace DotnetMauiApps;
 
 public partial class AppShell : Shell
 {
-	public AppShell()
+	public AppShell(MainPage mainPage)
 	{
 		InitializeComponent();
+		HomeContent.Content = mainPage;
+		Routing.RegisterRoute(nameof(Todo.Views.TaskListPage), typeof(Todo.Views.TaskListPage));
+		Routing.RegisterRoute(nameof(Todo.Views.TaskEditorPage), typeof(Todo.Views.TaskEditorPage));
+		Routing.RegisterRoute(nameof(AudioPlayer.Views.AudioPlayerPage), typeof(AudioPlayer.Views.AudioPlayerPage));
+		Routing.RegisterRoute(nameof(BackgroundVideo.Views.BackgroundVideoPage), typeof(BackgroundVideo.Views.BackgroundVideoPage));
+		Routing.RegisterRoute(nameof(CustomFont.Views.CustomFontPage), typeof(CustomFont.Views.CustomFontPage));
 	}
 }

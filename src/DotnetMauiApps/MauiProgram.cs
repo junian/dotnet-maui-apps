@@ -1,4 +1,9 @@
 using Microsoft.Extensions.Logging;
+using DotnetMauiApps.AudioPlayer.Services;
+using DotnetMauiApps.AudioPlayer.ViewModels;
+using DotnetMauiApps.Todo.Services;
+using DotnetMauiApps.Todo.ViewModels;
+using DotnetMauiApps.ViewModels;
 
 namespace DotnetMauiApps;
 
@@ -13,7 +18,27 @@ public static class MauiProgram
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Pangolin-Regular.ttf", "Pangolin");
+				fonts.AddFont("Oswald-Regular.ttf", "Oswald");
 			});
+
+		builder.Services.AddSingleton<HomeViewModel>();
+		builder.Services.AddSingleton<AppShell>();
+		builder.Services.AddSingleton<MainPage>();
+		builder.Services.AddTransient<Todo.Views.TaskListPage>();
+		builder.Services.AddTransient<Todo.Views.TaskEditorPage>();
+		builder.Services.AddTransient<AudioPlayer.Views.AudioPlayerPage>();
+		builder.Services.AddTransient<BackgroundVideo.Views.BackgroundVideoPage>();
+		builder.Services.AddTransient<CustomFont.Views.CustomFontPage>();
+		builder.Services.AddSingleton<ITaskRepository, SqliteTaskRepository>();
+		builder.Services.AddTransient<TaskListViewModel>();
+		builder.Services.AddTransient<TaskEditorViewModel>();
+		builder.Services.AddTransient<AudioPlayerViewModel>();
+		builder.Services.AddSingleton<IAudioPlayerService, AndroidAudioPlayerService>();
+
+#if ANDROID
+		builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<BackgroundVideo.Controls.LoopingVideoView, BackgroundVideo.Platforms.Android.LoopingVideoViewHandler>());
+#endif
 
 #if DEBUG
 		builder.Logging.AddDebug();

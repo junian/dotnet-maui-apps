@@ -1,11 +1,10 @@
 <Shell
     x:Class="DotnetMauiApps.AppShell"
     xmlns:local="clr-namespace:DotnetMauiApps"
-    Title="DotnetMauiApps">
+    Title=".NET MAUI Showcase">
 
-    <ShellContent
+    <ShellContent x:Name="HomeContent"
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
 </Shell>
