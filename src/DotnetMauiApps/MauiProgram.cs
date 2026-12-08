@@ -20,6 +20,9 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 				fonts.AddFont("Pangolin-Regular.ttf", "Pangolin");
 				fonts.AddFont("Oswald-Regular.ttf", "Oswald");
+				fonts.AddFont("PlusJakartaSans-Regular.ttf", "Jakarta");
+				fonts.AddFont("PlusJakartaSans-SemiBold.ttf", "JakartaSemiBold");
+				fonts.AddFont("PlusJakartaSans-Bold.ttf", "JakartaBold");
 			});
 
 		builder.Services.AddSingleton<HomeViewModel>();

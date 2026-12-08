@@ -1,27 +1,9 @@
-﻿<ContentPage x:Class="JunianDev.DotnetMauiApps.MainPage"
-             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             Title="Demo Apps">
-    <CollectionView ItemsSource="{Binding Demos}" SelectionMode="None" Margin="20">
-        <CollectionView.Header>
-            <VerticalStackLayout Spacing="6" Margin="0,12,0,20">
-                <Label Text=".NET MAUI Showcase" FontSize="28" FontAttributes="Bold" />
-                <Label Text="A collection of Xamarin apps modernized with MAUI and MVVM." FontSize="16" />
-            </VerticalStackLayout>
-        </CollectionView.Header>
-        <CollectionView.ItemTemplate>
-            <DataTemplate>
-                <Frame Padding="18" Margin="0,0,0,12" BorderColor="#D8D5E5" CornerRadius="14">
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
-                        <Label Text="{Binding Icon}" FontSize="28" VerticalOptions="Center" />
-                        <VerticalStackLayout Grid.Column="1" Spacing="3">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
-                            <Label Text="{Binding Description}" FontSize="13" TextColor="{AppThemeBinding Light=#5B5B66, Dark=#CCCCD3}" />
-                        </VerticalStackLayout>
-                        <Button Grid.Column="2" Text="Open" Command="{Binding OpenCommand}" VerticalOptions="Center" />
-                    </Grid>
-                </Frame>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
+<ContentPage x:Class="JunianDev.DotnetMauiApps.MainPage" xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" Title="Showcase" Shell.NavBarIsVisible="False">
+    <CollectionView ItemsSource="{Binding Demos}" SelectionMode="None" Margin="0,0,0,12">
+        <CollectionView.Header><VerticalStackLayout Spacing="0">
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 0,0,30,30" Padding="24,36,24,28"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#395DDF" Offset="0" /><GradientStop Color="#628DFF" Offset="1" /></LinearGradientBrush></Border.Background><VerticalStackLayout Spacing="12"><Label Text="JUNIANDEV  /  .NET MAUI" TextColor="#DCE6FF" FontFamily="JakartaBold" FontSize="11" CharacterSpacing="1.4" /><Label Text="A little app for&#10;every idea." TextColor="White" FontFamily="JakartaBold" FontSize="30" /><Label Text="Explore a collection of interactive demos, built with .NET MAUI." TextColor="#E3EAFF" FontSize="14" /><Border BackgroundColor="#33FFFFFF" Stroke="#44FFFFFF" StrokeShape="RoundRectangle 12" Padding="12,8" HorizontalOptions="Start" Margin="0,8,0,0"><Label Text="4 MINI APPS  ·  ONE SHOWCASE" TextColor="White" FontFamily="JakartaSemiBold" FontSize="10" /></Border></VerticalStackLayout></Border>
+            <Grid Padding="24,28,24,14" ColumnDefinitions="*,Auto"><VerticalStackLayout Spacing="3"><Label Text="Explore demos" FontFamily="JakartaBold" FontSize="20" /><Label Text="Choose something to try" TextColor="{StaticResource Muted}" FontSize="13" /></VerticalStackLayout><Label Grid.Column="1" Text="04" TextColor="{StaticResource Blue}" FontFamily="JakartaBold" VerticalOptions="Center" /></Grid>
+        </VerticalStackLayout></CollectionView.Header>
+        <CollectionView.ItemTemplate><DataTemplate><Border Margin="20,0,20,12" Padding="16" BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 22"><Grid ColumnDefinitions="54,*,Auto" ColumnSpacing="14"><Border BackgroundColor="#EAF0FF" StrokeThickness="0" StrokeShape="RoundRectangle 16" HeightRequest="54" WidthRequest="54"><Label Text="{Binding Icon}" TextColor="{StaticResource Blue}" FontFamily="JakartaBold" FontSize="22" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border><VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center"><Label Text="{Binding Name}" FontFamily="JakartaBold" FontSize="16" /><Label Text="{Binding Description}" TextColor="{StaticResource Muted}" FontSize="12" /></VerticalStackLayout><Button Grid.Column="2" Text="→" Command="{Binding OpenCommand}" BackgroundColor="#EAF0FF" TextColor="{StaticResource Blue}" FontSize="20" Padding="0" WidthRequest="44" MinimumHeightRequest="44" HeightRequest="44" CornerRadius="14" VerticalOptions="Center" SemanticProperties.Description="Open demo" /></Grid></Border></DataTemplate></CollectionView.ItemTemplate>
     </CollectionView>
 </ContentPage>

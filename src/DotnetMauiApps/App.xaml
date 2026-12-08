@@ -1,4 +1,19 @@
 ﻿<Application xmlns:local="clr-namespace:JunianDev.DotnetMauiApps"
              x:Class="JunianDev.DotnetMauiApps.App">
-    <Application.Resources><ResourceDictionary /></Application.Resources>
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Ink">#17213D</Color>
+            <Color x:Key="Muted">#64718F</Color>
+            <Color x:Key="Blue">#4165E8</Color>
+            <Color x:Key="Canvas">#F2F5FB</Color>
+            <Color x:Key="Line">#E5EBF5</Color>
+            <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="{StaticResource Canvas}" /></Style>
+            <Style TargetType="Label"><Setter Property="TextColor" Value="{StaticResource Ink}" /><Setter Property="FontFamily" Value="Jakarta" /></Style>
+            <Style TargetType="Button"><Setter Property="FontFamily" Value="JakartaSemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="BackgroundColor" Value="{StaticResource Blue}" /><Setter Property="TextColor" Value="White" /><Setter Property="CornerRadius" Value="16" /><Setter Property="MinimumHeightRequest" Value="52" /><Setter Property="Padding" Value="20,10" /></Style>
+            <Style x:Key="SoftButton" TargetType="Button"><Setter Property="FontFamily" Value="JakartaSemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="CornerRadius" Value="16" /><Setter Property="MinimumHeightRequest" Value="52" /><Setter Property="Padding" Value="20,10" /><Setter Property="BackgroundColor" Value="#E9EFFF" /><Setter Property="TextColor" Value="{StaticResource Blue}" /></Style>
+            <Style TargetType="Entry"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /><Setter Property="PlaceholderColor" Value="#98A5BC" /></Style>
+            <Style TargetType="Editor"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /></Style>
+            <Style TargetType="DatePicker"><Setter Property="FontFamily" Value="Jakarta" /><Setter Property="TextColor" Value="{StaticResource Ink}" /></Style>
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>

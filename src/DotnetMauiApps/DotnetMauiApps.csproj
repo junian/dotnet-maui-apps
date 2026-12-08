@@ -52,7 +52,7 @@
 		<MauiImage Update="Resources\Images\dotnet_bot.png" BaseSize="222,185" />
 		
 		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="Resources\Fonts\*.ttf" />
 		<MauiFont Include="CustomFont\Assets\Pangolin-Regular.ttf" />
 		<MauiFont Include="CustomFont\Assets\Oswald-Regular.ttf" />
 
