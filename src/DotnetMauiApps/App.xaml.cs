@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 public partial class App : Application
 {

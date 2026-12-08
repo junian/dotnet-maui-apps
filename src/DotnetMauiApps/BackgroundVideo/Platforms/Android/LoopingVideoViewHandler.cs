@@ -1,8 +1,8 @@
 using Android.Widget;
-using DotnetMauiApps.BackgroundVideo.Controls;
+using JunianDev.DotnetMauiApps.BackgroundVideo.Controls;
 using Microsoft.Maui.Handlers;
 
-namespace DotnetMauiApps.BackgroundVideo.Platforms.Android;
+namespace JunianDev.DotnetMauiApps.BackgroundVideo.Platforms.Android;
 
 public sealed class LoopingVideoViewHandler : ViewHandler<LoopingVideoView, VideoView>
 {

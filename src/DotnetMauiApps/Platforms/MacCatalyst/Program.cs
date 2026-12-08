@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 public class Program
 {

@@ -1,11 +1,11 @@
 using Microsoft.Extensions.Logging;
-using DotnetMauiApps.AudioPlayer.Services;
-using DotnetMauiApps.AudioPlayer.ViewModels;
-using DotnetMauiApps.Todo.Services;
-using DotnetMauiApps.Todo.ViewModels;
-using DotnetMauiApps.ViewModels;
+using JunianDev.DotnetMauiApps.AudioPlayer.Services;
+using JunianDev.DotnetMauiApps.AudioPlayer.ViewModels;
+using JunianDev.DotnetMauiApps.Todo.Services;
+using JunianDev.DotnetMauiApps.Todo.ViewModels;
+using JunianDev.DotnetMauiApps.ViewModels;
 
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 public static class MauiProgram
 {

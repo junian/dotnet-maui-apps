@@ -1,6 +1,6 @@
 <Shell
-    x:Class="DotnetMauiApps.AppShell"
-    xmlns:local="clr-namespace:DotnetMauiApps"
+    x:Class="JunianDev.DotnetMauiApps.AppShell"
+    xmlns:local="clr-namespace:JunianDev.DotnetMauiApps"
     Title=".NET MAUI Showcase">
 
     <ShellContent x:Name="HomeContent"

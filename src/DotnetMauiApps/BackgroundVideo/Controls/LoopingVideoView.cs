@@ -1,4 +1,4 @@
-namespace DotnetMauiApps.BackgroundVideo.Controls;
+namespace JunianDev.DotnetMauiApps.BackgroundVideo.Controls;
 
 public sealed class LoopingVideoView : View
 {

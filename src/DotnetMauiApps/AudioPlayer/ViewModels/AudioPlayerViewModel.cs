@@ -1,7 +1,7 @@
-using DotnetMauiApps.AudioPlayer.Services;
-using DotnetMauiApps.ViewModels;
+using JunianDev.DotnetMauiApps.AudioPlayer.Services;
+using JunianDev.DotnetMauiApps.ViewModels;
 
-namespace DotnetMauiApps.AudioPlayer.ViewModels;
+namespace JunianDev.DotnetMauiApps.AudioPlayer.ViewModels;
 
 public sealed class AudioPlayerViewModel : ObservableObject
 {

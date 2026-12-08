@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 [Application]
 public class MainApplication : MauiApplication

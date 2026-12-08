@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
-using DotnetMauiApps.Todo.Models;
-using DotnetMauiApps.Todo.Services;
-using DotnetMauiApps.ViewModels;
+using JunianDev.DotnetMauiApps.Todo.Models;
+using JunianDev.DotnetMauiApps.Todo.Services;
+using JunianDev.DotnetMauiApps.ViewModels;
 
-namespace DotnetMauiApps.Todo.ViewModels;
+namespace JunianDev.DotnetMauiApps.Todo.ViewModels;
 
 public sealed class TaskListViewModel : ObservableObject
 {

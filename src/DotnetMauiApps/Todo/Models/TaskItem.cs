@@ -1,6 +1,6 @@
 using SQLite;
 
-namespace DotnetMauiApps.Todo.Models;
+namespace JunianDev.DotnetMauiApps.Todo.Models;
 
 public sealed class TaskItem
 {

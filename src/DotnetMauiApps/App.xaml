@@ -1,4 +1,4 @@
-﻿<Application xmlns:local="clr-namespace:DotnetMauiApps"
-             x:Class="DotnetMauiApps.App">
+﻿<Application xmlns:local="clr-namespace:JunianDev.DotnetMauiApps"
+             x:Class="JunianDev.DotnetMauiApps.App">
     <Application.Resources><ResourceDictionary /></Application.Resources>
 </Application>

@@ -1,4 +1,4 @@
-namespace DotnetMauiApps.Todo.Views;
+namespace JunianDev.DotnetMauiApps.Todo.Views;
 public partial class TaskListPage : ContentPage
 {
     private readonly ViewModels.TaskListViewModel _viewModel;

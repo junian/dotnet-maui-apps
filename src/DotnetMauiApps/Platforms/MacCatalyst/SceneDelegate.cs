@@ -1,6 +1,6 @@
 using Foundation;
 
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 [Register("SceneDelegate")]
 public class SceneDelegate : MauiUISceneDelegate

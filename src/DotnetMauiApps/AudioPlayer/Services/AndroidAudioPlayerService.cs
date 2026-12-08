@@ -1,6 +1,6 @@
 using Android.Media;
 
-namespace DotnetMauiApps.AudioPlayer.Services;
+namespace JunianDev.DotnetMauiApps.AudioPlayer.Services;
 
 public sealed class AndroidAudioPlayerService : IAudioPlayerService
 {

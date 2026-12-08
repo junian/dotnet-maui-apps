@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace DotnetMauiApps.ViewModels;
+namespace JunianDev.DotnetMauiApps.ViewModels;
 
 public abstract class ObservableObject : INotifyPropertyChanged
 {

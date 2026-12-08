@@ -1,3 +1,3 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DotnetMauiApps.AudioPlayer.Views.AudioPlayerPage" Title="Audio Player">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="JunianDev.DotnetMauiApps.AudioPlayer.Views.AudioPlayerPage" Title="Audio Player">
     <VerticalStackLayout Padding="24" Spacing="24" VerticalOptions="Center"><Label Text="Galway" FontSize="32" HorizontalOptions="Center" /><Label Text="Kevin MacLeod (incompetech.com)&#10;Licensed under Creative Commons: By Attribution 3.0 License" HorizontalTextAlignment="Center" /><Button Text="{Binding CommandText}" Command="{Binding PlayPauseCommand}" /></VerticalStackLayout>
 </ContentPage>

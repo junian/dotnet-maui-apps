@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
-namespace DotnetMauiApps.ViewModels;
+namespace JunianDev.DotnetMauiApps.ViewModels;
 
 public sealed class HomeViewModel
 {

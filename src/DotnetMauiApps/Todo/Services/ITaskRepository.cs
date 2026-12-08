@@ -1,6 +1,6 @@
-using DotnetMauiApps.Todo.Models;
+using JunianDev.DotnetMauiApps.Todo.Models;
 
-namespace DotnetMauiApps.Todo.Services;
+namespace JunianDev.DotnetMauiApps.Todo.Services;
 
 public interface ITaskRepository
 {

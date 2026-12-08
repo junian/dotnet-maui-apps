@@ -1,7 +1,7 @@
-using DotnetMauiApps.Todo.Models;
+using JunianDev.DotnetMauiApps.Todo.Models;
 using SQLite;
 
-namespace DotnetMauiApps.Todo.Services;
+namespace JunianDev.DotnetMauiApps.Todo.Services;
 
 public sealed class SqliteTaskRepository : ITaskRepository
 {

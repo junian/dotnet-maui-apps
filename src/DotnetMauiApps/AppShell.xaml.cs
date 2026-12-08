@@ -1,4 +1,4 @@
-namespace DotnetMauiApps;
+namespace JunianDev.DotnetMauiApps;
 
 public partial class AppShell : Shell
 {
