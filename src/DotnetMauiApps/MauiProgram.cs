@@ -40,6 +40,9 @@ public static class MauiProgram
 		builder.Services.AddTransient<CustomFont.Views.CustomFontPage>();
 		builder.Services.AddTransient<QrScanner.Views.QrScannerPage>();
 		builder.Services.AddTransient<QrScanner.ViewModels.QrScannerViewModel>();
+		builder.Services.AddTransient<FloatingClock.Views.FloatingClockPage>();
+		builder.Services.AddTransient<FloatingClock.ViewModels.FloatingClockViewModel>();
+		builder.Services.AddSingleton<FloatingClock.Services.IFloatingClockService, FloatingClock.Services.AndroidFloatingClockService>();
 		builder.Services.AddSingleton<ITaskRepository, SqliteTaskRepository>();
 		builder.Services.AddTransient<TaskListViewModel>();
 		builder.Services.AddTransient<TaskEditorViewModel>();

@@ -50,7 +50,7 @@ public sealed class InformationViewModel : ObservableObject, IQueryAttributable
                 Sections =
                 [
                     new(".NET MAUI Apps", "A collection of interactive mini-apps by JunianDev, built to showcase .NET MAUI and modern app development."),
-                    new("Explore the demos", "Manage local tasks, play an audio track, try a video background, explore custom fonts, or scan a QR code. Tap the dice on the home screen to discover a random mini-app."),
+                    new("Explore the demos", "Keep a clock in a floating window, manage local tasks, play an audio track, try a video background, explore custom fonts, or scan a QR code. Tap the dice on the home screen to discover a random mini-app."),
                     new("Built for Android", $"Version {AppInfo.Current.VersionString} ({AppInfo.Current.BuildString}). This release is designed for Android, with other platforms planned for the future."),
                     new("Credits", "Galway is by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 3.0. Fonts and other third-party components retain their respective licenses."),
                     new("Source code", "Explore the project on GitHub using the link in Settings, or visit juniandev.com for more projects and articles.")

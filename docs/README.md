@@ -8,6 +8,7 @@ The home screen launches these isolated MVVM mini-apps:
 - `src/DotnetMauiApps/BackgroundVideo` — looping Android-native background video.
 - `src/DotnetMauiApps/CustomFont` — bundled Pangolin and Oswald font demonstration.
 - `src/DotnetMauiApps/QrScanner` — camera-based QR scanning with copy and contextual actions.
+- `src/DotnetMauiApps/FloatingClock` — a live clock in an Android 16:9 Picture-in-Picture window (Android 8+).
 
 Build the current Android target with:
 

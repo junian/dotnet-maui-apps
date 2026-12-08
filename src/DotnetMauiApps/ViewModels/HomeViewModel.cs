@@ -8,6 +8,7 @@ public sealed class HomeViewModel
 {
     public static IReadOnlyList<(string Icon, string Name, string Description, string Route)> DemoCatalog { get; } =
     [
+        ("demo_clock.png", "Floating Clock", "Keep the date and time in a picture-in-picture window.", nameof(FloatingClock.Views.FloatingClockPage)),
         ("demo_todo.png", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
         ("demo_audio.png", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage)),
         ("demo_video.png", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),

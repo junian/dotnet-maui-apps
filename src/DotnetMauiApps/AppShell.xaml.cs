@@ -14,5 +14,6 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(Settings.Views.SettingsPage), typeof(Settings.Views.SettingsPage));
 		Routing.RegisterRoute(nameof(QrScanner.Views.QrScannerPage), typeof(QrScanner.Views.QrScannerPage));
 		Routing.RegisterRoute(nameof(Settings.Views.InformationPage), typeof(Settings.Views.InformationPage));
+		Routing.RegisterRoute(nameof(FloatingClock.Views.FloatingClockPage), typeof(FloatingClock.Views.FloatingClockPage));
 	}
 }
