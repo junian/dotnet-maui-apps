@@ -10,6 +10,7 @@ public sealed class AudioPlayerViewModel : ObservableObject
     private bool _isBusy;
     public string CommandText => _isPlaying ? "Pause" : "Play";
     public AsyncCommand PlayPauseCommand { get; }
+    public AsyncCommand OpenArticleCommand { get; } = new(() => Browser.Default.OpenAsync("https://www.junian.dev/blog/xamarin-forms-play-audio/", BrowserLaunchMode.SystemPreferred));
     public AudioPlayerViewModel(IAudioPlayerService player)
     {
         _player = player; _player.PlaybackCompleted += (_, _) => MainThread.BeginInvokeOnMainThread(() => { _isPlaying = false; OnPropertyChanged(nameof(CommandText)); });

@@ -1,3 +1,3 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="JunianDev.DotnetMauiApps.CustomFont.Views.CustomFontPage" Title="Custom Fonts">
-    <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center"><Label Text="Welcome to .NET MAUI!" FontFamily="Pangolin" FontSize="32" HorizontalOptions="Center" /><Entry Text="Edit me" FontFamily="Pangolin" /><Button Text="Click Me" FontFamily="Oswald" FontSize="18" /></VerticalStackLayout>
+    <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center"><Label Text="Welcome to .NET MAUI!" FontFamily="Pangolin" FontSize="32" HorizontalOptions="Center" /><Entry Text="Edit me" FontFamily="Pangolin" /><Button Text="Click Me" FontFamily="Oswald" FontSize="18" /><Button Text="Read the original article" Command="{Binding OpenArticleCommand}" /></VerticalStackLayout>
 </ContentPage>
