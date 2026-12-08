@@ -6,17 +6,19 @@ namespace JunianDev.DotnetMauiApps.ViewModels;
 
 public sealed class HomeViewModel
 {
+    public static IReadOnlyList<(string Icon, string Name, string Description, string Route)> DemoCatalog { get; } =
+    [
+        ("demo_todo.png", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
+        ("demo_audio.png", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage)),
+        ("demo_video.png", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
+        ("demo_font.png", "Custom Font", "Bundled Pangolin and Oswald font showcase.", nameof(CustomFont.Views.CustomFontPage)),
+        ("demo_qr.png", "QR Scanner", "Scan QR codes, explore their contents, and copy or open them.", nameof(QrScanner.Views.QrScannerPage))
+    ];
     public ObservableCollection<DemoItem> Demos { get; }
     public HomeViewModel(AudioPlayerViewModel audioPlayer)
     {
-    Demos =
-    [
-        new("demo_todo.png", "Todo", "SQLite task manager with search, editing, and completion.", nameof(Todo.Views.TaskListPage)),
-        new("demo_audio.png", "Audio Player", "Play and pause the original Galway audio asset.", nameof(AudioPlayer.Views.AudioPlayerPage), audioPlayer),
-        new("demo_video.png", "Background Video", "Android native looping video behind a sign-in UI.", nameof(BackgroundVideo.Views.BackgroundVideoPage)),
-        new("demo_font.png", "Custom Font", "Bundled Pangolin and Oswald font showcase.", nameof(CustomFont.Views.CustomFontPage)),
-        new("demo_qr.png", "QR Scanner", "Scan QR codes, explore their contents, and copy or open them.", nameof(QrScanner.Views.QrScannerPage))
-    ];
+        Demos = new ObservableCollection<DemoItem>(DemoCatalog.Select(demo => new DemoItem(demo.Icon, demo.Name, demo.Description, demo.Route,
+            demo.Route == nameof(AudioPlayer.Views.AudioPlayerPage) ? audioPlayer : null)));
     }
 }
 
