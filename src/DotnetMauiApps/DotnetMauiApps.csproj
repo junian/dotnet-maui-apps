@@ -50,6 +50,7 @@
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" BaseSize="222,185" />
+		<MauiImage Update="Resources\Images\appearance_*.svg" BaseSize="22,22" />
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*.ttf" />
