@@ -5,6 +5,9 @@
 
 # dotenv files
 .env
+*.keystore
+*.jks
+*.p12
 
 # User-specific files
 *.rsuser
