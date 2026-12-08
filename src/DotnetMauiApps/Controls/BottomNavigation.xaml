@@ -1,0 +1,13 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="JunianDev.DotnetMauiApps.Controls.BottomNavigation" x:Name="nav">
+    <ContentView.Resources><Style x:Key="NavButton" TargetType="Button"><Setter Property="BackgroundColor" Value="Transparent" /><Setter Property="TextColor" Value="{AppThemeBinding Light=#64718F, Dark=#AAB6CD}" /><Setter Property="CornerRadius" Value="16" /><Setter Property="Padding" Value="8" /></Style></ContentView.Resources>
+    <Border Margin="16,0,16,12" Padding="8" BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}" Stroke="{AppThemeBinding Light=#E5EBF5, Dark=#363636}" StrokeShape="RoundRectangle 24">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button Text="Home" ImageSource="nav_home.png" Style="{StaticResource NavButton}" ContentLayout="Left,8" FontFamily="JakartaSemiBold" FontSize="13" MinimumHeightRequest="48" Command="{Binding HomeCommand, Source={x:Reference nav}}" SemanticProperties.Description="Home">
+                <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding IsHome, Source={x:Reference nav}}" Value="True"><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EAF0FF, Dark=#CEDCFF}" /><Setter Property="TextColor" Value="#3154D4" /></DataTrigger></Button.Triggers>
+            </Button>
+            <Button Grid.Column="1" Text="Settings" ImageSource="nav_settings.png" Style="{StaticResource NavButton}" ContentLayout="Left,8" FontFamily="JakartaSemiBold" FontSize="13" MinimumHeightRequest="48" Command="{Binding SettingsCommand, Source={x:Reference nav}}" SemanticProperties.Description="Settings">
+                <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding IsSettings, Source={x:Reference nav}}" Value="True"><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EAF0FF, Dark=#CEDCFF}" /><Setter Property="TextColor" Value="#3154D4" /></DataTrigger></Button.Triggers>
+            </Button>
+        </Grid>
+    </Border>
+</ContentView>

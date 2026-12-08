@@ -8,6 +8,7 @@ public sealed class SettingsViewModel : ObservableObject
     private string _selectedTheme = Preferences.Default.Get(ThemeKey, "System");
     public IReadOnlyList<string> Themes { get; } = ["System", "Light", "Dark"];
     public Command<string> SelectThemeCommand { get; }
+    public AsyncCommand OpenGitHubCommand { get; } = new(() => Browser.Default.OpenAsync("https://github.com/junian/dotnet-maui-apps", BrowserLaunchMode.SystemPreferred));
     public SettingsViewModel() => SelectThemeCommand = new Command<string>(theme => SelectedTheme = theme);
     public string SelectedTheme
     {
