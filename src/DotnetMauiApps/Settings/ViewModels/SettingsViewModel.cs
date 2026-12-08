@@ -9,6 +9,9 @@ public sealed class SettingsViewModel : ObservableObject
     public IReadOnlyList<string> Themes { get; } = ["System", "Light", "Dark"];
     public Command<string> SelectThemeCommand { get; }
     public AsyncCommand OpenGitHubCommand { get; } = new(() => Browser.Default.OpenAsync("https://github.com/junian/dotnet-maui-apps", BrowserLaunchMode.SystemPreferred));
+    public AsyncCommand OpenAboutCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=about"));
+    public AsyncCommand OpenPrivacyCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=privacy"));
+    public AsyncCommand OpenTermsCommand { get; } = new(() => Shell.Current.GoToAsync($"{nameof(Views.InformationPage)}?section=terms"));
     public SettingsViewModel() => SelectThemeCommand = new Command<string>(theme => SelectedTheme = theme);
     public string SelectedTheme
     {
