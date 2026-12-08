@@ -36,7 +36,7 @@ public sealed class TaskEditorViewModel : ObservableObject, IQueryAttributable
     private async Task SaveAsync() { await _repository.SaveAsync(new TaskItem { Id = _id, Title = Title.Trim(), Description = Description.Trim(), DueDate = DueDate, IsCompleted = IsCompleted }); await Shell.Current.GoToAsync(".."); }
     private async Task DeleteAsync()
     {
-        if (!IsEditMode || !await Shell.Current.DisplayAlert("Delete task", "Delete this task permanently?", "Delete", "Cancel")) return;
+        if (!IsEditMode || !await Shell.Current.DisplayAlertAsync("Delete task", "Delete this task permanently?", "Delete", "Cancel")) return;
         await _repository.DeleteAsync(_id); await Shell.Current.GoToAsync("..");
     }
 }

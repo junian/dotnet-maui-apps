@@ -16,7 +16,7 @@ public sealed class AsyncCommand : ICommand
 public sealed class AsyncCommand<T> : ICommand
 {
     private readonly Func<T?, Task> _execute;
-    public event EventHandler? CanExecuteChanged;
+    public event EventHandler? CanExecuteChanged { add { } remove { } }
     public AsyncCommand(Func<T?, Task> execute) => _execute = execute;
     public bool CanExecute(object? parameter) => true;
     public async void Execute(object? parameter) => await _execute((T?)parameter);

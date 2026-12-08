@@ -13,7 +13,7 @@ public sealed class SqliteTaskRepository : ITaskRepository
         _database.CreateTableAsync<TaskItem>().GetAwaiter().GetResult();
     }
     public async Task<IReadOnlyList<TaskItem>> GetAllAsync() => await _database.Table<TaskItem>().OrderBy(t => t.DueDate).ToListAsync();
-    public Task<TaskItem?> GetAsync(string id) => _database.Table<TaskItem>().FirstOrDefaultAsync(t => t.Id == id);
+    public async Task<TaskItem?> GetAsync(string id) => await _database.Table<TaskItem>().FirstOrDefaultAsync(t => t.Id == id);
     public async Task SaveAsync(TaskItem item)
     {
         if (string.IsNullOrWhiteSpace(item.Id)) item.Id = Guid.NewGuid().ToString();
